@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Share-a-Meal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Share-a-Meal</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#impact">Impact</a></li>
+                        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div class="notification-container" id="notification-container">
+                        <button class="btn btn-outline" onclick="toggleNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-count">0</span>
+                        </button>
+                        <div class="notifications-panel" id="notifications-panel">
+                            <div class="notifications-header">
+                                <h3>Notifications</h3>
+                                <button class="btn btn-sm btn-outline" onclick="markAllAsRead()">Mark all as read</button>
+                            </div>
+                            <div id="notifications-list">
+                                <!-- Notifications will be populated here -->
+                            </div>
+                            <div class="notifications-footer">
+                                <a href="#" onclick="viewAllNotifications()">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-menu-container">
+                        <button class="btn btn-outline" id="user-btn">
+                            <i class="fas fa-user"></i> <span id="user-name">User</span> <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user-cog"></i> Profile Settings
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="switchDashboard()">
+                                <i class="fas fa-sync-alt"></i> Switch View
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item logout-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#impact">Impact</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title" id="dashboard-title">School Dashboard</h1>
+                    <p class="dashboard-subtitle" id="dashboard-subtitle">Welcome back! Here's your impact overview.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn-outline" onclick="switchDashboard()" id="switch-dashboard-btn">
+                        <i class="fas fa-sync-alt"></i> Switch to Charity View
+                    </button>
+                    <button class="btn btn-primary" onclick="quickReportFood()" id="quick-report-btn">
+                        <i class="fas fa-plus"></i> Report Food
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-cards">
+                <div class="stat-card-small">
+                    <div class="stat-icon-small green">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Meals Saved</h3>
+                        <p id="dashboard-meals">0</p>
+                        <span class="stat-trend positive">+12% this month</span>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon-small blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>People Helped</h3>
+                        <p id="dashboard-people">0</p>
+                        <span class="stat-trend positive">+8% this month</span>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon-small orange">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Successful Pickups</h3>
+                        <p id="dashboard-pickups">0</p>
+                        <span class="stat-trend positive">+15% this month</span>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon-small green">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>CO2 Reduced</h3>
+                        <p id="dashboard-co2">0 lbs</p>
+                        <span class="stat-trend positive">+10% this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Dashboard Tabs -->
+            <div class="dashboard-tabs" id="dashboard-tabs">
+                <div class="dashboard-tab active" onclick="switchTab('overview')">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </div>
+                <div class="dashboard-tab" onclick="switchTab('food-reporting')">
+                    <i class="fas fa-utensils"></i> Food Reporting
+                </div>
+                <div class="dashboard-tab" onclick="switchTab('schedule')">
+                    <i class="fas fa-calendar"></i> Schedule
+                </div>
+                <div class="dashboard-tab" onclick="switchTab('analytics')">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </div>
+                <div class="dashboard-tab" onclick="switchTab('community')">
+                    <i class="fas fa-users"></i> Community
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Main Content Column -->
+                <div class="main-content">
+                    <!-- School Dashboard Content -->
+                    <div class="dashboard-tab-content active" id="overview-tab">
+                        <!-- Quick Actions Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Quick Actions</h2>
+                            </div>
+                            <div class="quick-actions">
+                                <div class="quick-action" onclick="switchTab('food-reporting')">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-utensils"></i>
+                                    </div>
+                                    <div class="quick-action-label">Report Food</div>
+                                </div>
+                                <div class="quick-action" onclick="viewSchedule()">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="quick-action-label">View Schedule</div>
+                                </div>
+                                <div class="quick-action" onclick="viewImpact()">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <div class="quick-action-label">View Impact</div>
+                                </div>
+                                <div class="quick-action" onclick="downloadReport()">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-download"></i>
+                                    </div>
+                                    <div class="quick-action-label">Download Report</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Recent Activity</h2>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="loadActivity()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="activity-list" id="recent-activity">
+                                <!-- Recent activity will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Impact Metrics Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Impact Metrics</h2>
+                            </div>
+                            <div class="impact-metrics">
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="impact-meals">0</div>
+                                    <div class="impact-metric-label">Meals Donated</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="impact-co2">0</div>
+                                    <div class="impact-metric-label">LBS CO2 Reduced</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="impact-water">0</div>
+                                    <div class="impact-metric-label">Gallons Water Saved</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="impact-value">$0</div>
+                                    <div class="impact-metric-label">Economic Value</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Food Reporting Tab -->
+                    <div class="dashboard-tab-content" id="food-reporting-tab">
+                        <div class="food-report-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Report Leftover Food</h2>
+                                <div class="progress-steps">
+                                    <div class="progress-step">
+                                        <div class="step-indicator active">1</div>
+                                        <div class="step-label active">Food Details</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-indicator">2</div>
+                                        <div class="step-label">Pickup Details</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-indicator">3</div>
+                                        <div class="step-label">Confirm</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form id="food-report-form">
+                                <!-- Step 1: Food Details -->
+                                <div class="form-step active" id="step-1">
+                                    <div class="form-group">
+                                        <label>Food Category</label>
+                                        <div class="food-categories-grid">
+                                            <div class="category-option" onclick="selectCategory(this, 'prepared-meals')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-utensils"></i>
+                                                </div>
+                                                <span>Prepared Meals</span>
+                                            </div>
+                                            <div class="category-option" onclick="selectCategory(this, 'fresh-produce')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-apple-alt"></i>
+                                                </div>
+                                                <span>Fresh Produce</span>
+                                            </div>
+                                            <div class="category-option" onclick="selectCategory(this, 'packaged-foods')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-box"></i>
+                                                </div>
+                                                <span>Packaged Foods</span>
+                                            </div>
+                                            <div class="category-option" onclick="selectCategory(this, 'dairy')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-cheese"></i>
+                                                </div>
+                                                <span>Dairy</span>
+                                            </div>
+                                            <div class="category-option" onclick="selectCategory(this, 'bakery')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-bread-slice"></i>
+                                                </div>
+                                                <span>Bakery</span>
+                                            </div>
+                                            <div class="category-option" onclick="selectCategory(this, 'beverages')">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-wine-bottle"></i>
+                                                </div>
+                                                <span>Beverages</span>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="food-category" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Quantity (estimated servings)</label>
+                                        <div class="food-quantity-selector">
+                                            <button type="button" class="quantity-btn" onclick="adjustQuantity(-5)">-</button>
+                                            <div class="quantity-display" id="quantity-display">25</div>
+                                            <button type="button" class="quantity-btn" onclick="adjustQuantity(5)">+</button>
+                                            <span>servings</span>
+                                        </div>
+                                        <input type="hidden" id="quantity" value="25">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="description">Description</label>
+                                        <textarea class="form-control food-description-input" id="description" placeholder="Describe the food items (e.g., Chicken sandwiches, fresh fruit, milk cartons)" required></textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Food Condition</label>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <select class="form-control" id="storage-condition" required>
+                                                    <option value="">Storage Condition</option>
+                                                    <option value="refrigerated">Refrigerated</option>
+                                                    <option value="frozen">Frozen</option>
+                                                    <option value="shelf-stable">Shelf Stable</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <select class="form-control" id="packaging-type" required>
+                                                    <option value="">Packaging Type</option>
+                                                    <option value="individual">Individual Portions</option>
+                                                    <option value="bulk">Bulk Containers</option>
+                                                    <option value="mixed">Mixed</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                            Next <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 2: Pickup Details -->
+                                <div class="form-step" id="step-2">
+                                    <div class="form-group">
+                                        <label for="pickup-time">Preferred Pickup Time</label>
+                                        <input type="datetime-local" class="form-control" id="pickup-time" required>
+                                    </div>
+                                    
+                                    <div class="location-section">
+                                        <div class="form-group">
+                                            <label for="location">Pickup Location</label>
+                                            <div class="location-picker">
+                                                <input type="text" class="form-control" id="location" placeholder="Enter your school address" required>
+                                                <button type="button" class="btn btn-outline" onclick="getCurrentLocation()">
+                                                    <i class="fas fa-location-arrow"></i> Use Current Location
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="location-map-preview" id="location-map">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <span>Location will appear here</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="special-instructions">Special Instructions</label>
+                                        <textarea class="form-control" id="special-instructions" rows="2" placeholder="Any special instructions for pickup (e.g., enter through side door, ask for cafeteria manager, parking information)"></textarea>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline" onclick="prevStep(1)">
+                                            <i class="fas fa-arrow-left"></i> Back
+                                        </button>
+                                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                                            Next <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 3: Confirmation -->
+                                <div class="form-step" id="step-3">
+                                    <div class="confirmation-summary">
+                                        <h3>Please Review Your Food Donation</h3>
+                                        
+                                        <div class="summary-item">
+                                            <strong>Food Type:</strong> <span id="summary-category">Prepared Meals</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <strong>Quantity:</strong> <span id="summary-quantity">25 servings</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <strong>Description:</strong> <span id="summary-description">Chicken sandwiches, fresh fruit, milk cartons</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <strong>Storage:</strong> <span id="summary-storage">Refrigerated, Individual Portions</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <strong>Pickup Time:</strong> <span id="summary-pickup-time">Today, 3:00 PM</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <strong>Location:</strong> <span id="summary-location">123 School Street, City, State</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+                                            <i class="fas fa-arrow-left"></i> Back
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i> Submit Donation
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Your Active Food Listings</h2>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="loadFoodListings()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="active-food-listings">
+                                <!-- Active food listings will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Tab -->
+                    <div class="dashboard-tab-content" id="schedule-tab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Upcoming Pickups</h2>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="loadScheduledPickups()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="scheduled-pickups-list">
+                                <!-- Scheduled pickups will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Pickup Calendar</h2>
+                            </div>
+                            <div class="schedule-calendar" id="pickup-calendar">
+                                <!-- Calendar will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="dashboard-tab-content" id="analytics-tab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Donation Trends</h2>
+                                <div class="card-actions">
+                                    <select class="form-control" id="analytics-period" onchange="updateAnalytics()">
+                                        <option value="week">Last Week</option>
+                                        <option value="month">Last Month</option>
+                                        <option value="quarter">Last Quarter</option>
+                                        <option value="year">Last Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="donation-trends-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Food Category Distribution</h2>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="food-categories-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Tab -->
+                    <div class="dashboard-tab-content" id="community-tab">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">School Leaderboard</h2>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="loadLeaderboard()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="leaderboard" id="school-leaderboard">
+                                <!-- Leaderboard will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Community Impact</h2>
+                            </div>
+                            <div class="impact-metrics">
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="community-meals">12,847</div>
+                                    <div class="impact-metric-label">Total Meals Saved</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="community-co2">19,270</div>
+                                    <div class="impact-metric-label">LBS CO2 Reduced</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="community-people">6,423</div>
+                                    <div class="impact-metric-label">People Helped</div>
+                                </div>
+                                <div class="impact-metric">
+                                    <div class="impact-metric-value" id="community-value">$38,541</div>
+                                    <div class="impact-metric-label">Economic Value</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Column -->
+                <div class="sidebar-content">
+                    <!-- Enhanced Charity Dashboard Content -->
+                    <div class="food-alerts-container" id="charity-dashboard" style="display: none;">
+                        <div class="alert-header">
+                            <div class="alert-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <h3>New Food Available Nearby!</h3>
+                                <p>Fresh donations from local schools ready for pickup</p>
+                            </div>
+                        </div>
+                        
+                        <div class="map-container">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Real-time Food Distribution Map</span>
+                        </div>
+                        
+                        <div class="food-listings-grid" id="nearby-food-listings">
+                            <!-- Nearby food listings will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Your Scheduled Pickups</h2>
+                            <div class="card-actions">
+                                <button class="btn btn-sm btn-outline" onclick="loadScheduledPickups()">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div id="charity-scheduled-pickups">
+                            <!-- Charity scheduled pickups will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Charity Impact</h2>
+                        </div>
+                        <div class="impact-metrics">
+                            <div class="impact-metric">
+                                <div class="impact-metric-value" id="charity-meals">0</div>
+                                <div class="impact-metric-label">Meals Collected</div>
+                            </div>
+                            <div class="impact-metric">
+                                <div class="impact-metric-value" id="charity-people">0</div>
+                                <div class="impact-metric-label">People Served</div>
+                            </div>
+                            <div class="impact-metric">
+                                <div class="impact-metric-value" id="charity-pickups">0</div>
+                                <div class="impact-metric-label">Successful Pickups</div>
+                            </div>
+                            <div class="impact-metric">
+                                <div class="impact-metric-value" id="charity-partners">0</div>
+                                <div class="impact-metric-label">School Partners</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Efficiency Metrics</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="efficiency-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notification-toast">
+        <div class="notification-toast-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="notification-toast-content">
+            <div class="notification-toast-title" id="toast-title">New Food Available</div>
+            <div class="notification-toast-message" id="toast-message">25 servings of prepared meals available at Lincoln Elementary</div>
+        </div>
+        <button class="notification-toast-close" onclick="hideToast()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Dashboard functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.dashboard-tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            const targetTab = document.getElementById(tabName + '-tab');
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            // Add active class to clicked tab
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+        
+        function quickReportFood() {
+            switchTab('food-reporting');
+        }
+        
+        function switchDashboard() {
+            const currentTitle = document.getElementById('dashboard-title').textContent;
+            if (currentTitle.includes('School')) {
+                document.getElementById('dashboard-title').textContent = 'Charity Dashboard';
+                document.getElementById('dashboard-subtitle').textContent = 'Find and collect food donations from schools.';
+                document.getElementById('switch-dashboard-btn').innerHTML = '<i class="fas fa-sync-alt"></i> Switch to School View';
+                document.getElementById('charity-dashboard').style.display = 'block';
+            } else {
+                document.getElementById('dashboard-title').textContent = 'School Dashboard';
+                document.getElementById('dashboard-subtitle').textContent = 'Welcome back! Here\'s your impact overview.';
+                document.getElementById('switch-dashboard-btn').innerHTML = '<i class="fas fa-sync-alt"></i> Switch to Charity View';
+                document.getElementById('charity-dashboard').style.display = 'none';
+            }
+        }
+        
+        function hideToast() {
+            document.getElementById('notification-toast').style.display = 'none';
+        }
+        
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            if (panel.style.display === 'block') {
+                loadNotifications();
+            }
+        }
+        
+        async function loadNotifications() {
+            const notificationsList = document.getElementById('notifications-list');
+            const notificationCount = document.getElementById('notification-count');
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/notifications', {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                
+                if (response.ok) {
+                    const notifications = await response.json();
+                    
+                    const unreadCount = notifications.filter(n => n.unread).length;
+                    notificationCount.textContent = unreadCount;
+                    notificationCount.style.display = unreadCount > 0 ? 'flex' : 'none';
+                    
+                    notificationsList.innerHTML = notifications.map(notification => `
+                        <div class="notification-item ${notification.unread ? 'unread' : ''}" data-notification-id="${notification.id}" onclick="markAsRead('${notification.id}')">
+                            <div class="notification-content">
+                                <div class="notification-title">${notification.title}</div>
+                                <div class="notification-message">${notification.message}</div>
+                                <div class="notification-time">${notification.time}</div>
+                            </div>
+                            ${notification.unread ? '<div class="notification-dot"></div>' : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    // Fallback to demo notifications if API fails
+                    loadDemoNotifications();
+                }
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                loadDemoNotifications();
+            }
+        }
+        
+        function loadDemoNotifications() {
+            const notificationsList = document.getElementById('notifications-list');
+            const notificationCount = document.getElementById('notification-count');
+            
+            // Demo notifications for testing
+            const notifications = [
+                {
+                    id: 1,
+                    title: 'New Food Available',
+                    message: '25 servings of prepared meals at Lincoln Elementary',
+                    time: '5 minutes ago',
+                    unread: true
+                },
+                {
+                    id: 2,
+                    title: 'Pickup Reminder',
+                    message: 'Scheduled pickup at Roosevelt High in 30 minutes',
+                    time: '25 minutes ago',
+                    unread: true
+                },
+                {
+                    id: 3,
+                    title: 'Food Alert',
+                    message: '15 servings of fresh produce available',
+                    time: '1 hour ago',
+                    unread: false
+                }
+            ];
+            
+            const unreadCount = notifications.filter(n => n.unread).length;
+            notificationCount.textContent = unreadCount;
+            notificationCount.style.display = unreadCount > 0 ? 'flex' : 'none';
+            
+            notificationsList.innerHTML = notifications.map(notification => `
+                <div class="notification-item ${notification.unread ? 'unread' : ''}" onclick="markAsRead(${notification.id})">
+                    <div class="notification-content">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-time">${notification.time}</div>
+                    </div>
+                    ${notification.unread ? '<div class="notification-dot"></div>' : ''}
+                </div>
+            `).join('');
+        }
+        
+        async function markAsRead(notificationId) {
+            try {
+                const token = localStorage.getItem('token');
+                await fetch(`/api/notifications/${notificationId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                
+                // Mark notification as read in UI
+                const notificationItem = event.target.closest('.notification-item');
+                if (notificationItem) {
+                    notificationItem.classList.remove('unread');
+                    const dot = notificationItem.querySelector('.notification-dot');
+                    if (dot) dot.remove();
+                }
+                
+                // Update count
+                updateNotificationCount();
+                
+                // Show notification details
+                showNotificationDetails(notificationId);
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+                // Fallback to local UI update
+                const notificationItem = event.target.closest('.notification-item');
+                if (notificationItem) {
+                    notificationItem.classList.remove('unread');
+                    const dot = notificationItem.querySelector('.notification-dot');
+                    if (dot) dot.remove();
+                }
+                showNotificationDetails(notificationId);
+            }
+        }
+        
+        function showNotificationDetails(notificationId) {
+            const notifications = {
+                1: {
+                    title: 'New Food Available',
+                    school: 'Lincoln Elementary School',
+                    address: '123 Oak Street, Springfield',
+                    foodType: 'Prepared Meals',
+                    quantity: '25 servings',
+                    description: 'Chicken sandwiches, fresh fruit, and milk cartons',
+                    pickupTime: 'Available until 4:00 PM today',
+                    contact: 'Ms. Johnson - (555) 123-4567',
+                    instructions: 'Enter through main entrance, ask for cafeteria manager'
+                },
+                2: {
+                    title: 'Pickup Reminder',
+                    school: 'Roosevelt High School',
+                    address: '456 Elm Avenue, Springfield',
+                    foodType: 'Mixed Items',
+                    quantity: '40 servings',
+                    description: 'Leftover lunch items including sandwiches and salads',
+                    pickupTime: 'Scheduled for 3:30 PM today',
+                    contact: 'Mr. Davis - (555) 987-6543',
+                    instructions: 'Use side entrance near gymnasium'
+                },
+                3: {
+                    title: 'Food Alert',
+                    school: 'Green Valley Elementary',
+                    address: '789 Pine Road, Springfield',
+                    foodType: 'Fresh Produce',
+                    quantity: '15 servings',
+                    description: 'Fresh apples, bananas, and carrots',
+                    pickupTime: 'Available until 5:00 PM today',
+                    contact: 'Mrs. Smith - (555) 456-7890',
+                    instructions: 'Ring doorbell at main office'
+                }
+            };
+            
+            const notification = notifications[notificationId];
+            if (!notification) return;
+            
+            // Create and show modal
+            const modal = document.createElement('div');
+            modal.className = 'notification-modal';
+            modal.innerHTML = `
+                <div class="notification-modal-content">
+                    <div class="notification-modal-header">
+                        <h2>${notification.title}</h2>
+                        <button class="notification-modal-close" onclick="closeNotificationModal()">&times;</button>
+                    </div>
+                    <div class="notification-modal-body">
+                        <div class="notification-detail-item">
+                            <strong>School:</strong> ${notification.school}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Address:</strong> ${notification.address}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Food Type:</strong> ${notification.foodType}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Quantity:</strong> ${notification.quantity}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Description:</strong> ${notification.description}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Pickup Time:</strong> ${notification.pickupTime}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Contact:</strong> ${notification.contact}
+                        </div>
+                        <div class="notification-detail-item">
+                            <strong>Instructions:</strong> ${notification.instructions}
+                        </div>
+                    </div>
+                    <div class="notification-modal-footer">
+                        <button class="btn btn-outline" onclick="closeNotificationModal()">Close</button>
+                        <button class="btn btn-primary" onclick="acceptPickup(${notificationId})">Accept Pickup</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.style.display = 'flex';
+        }
+        
+        function closeNotificationModal() {
+            const modal = document.querySelector('.notification-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function acceptPickup(notificationId) {
+            alert('Pickup accepted! You will receive confirmation details shortly.');
+            closeNotificationModal();
+        }
+        
+        function showNotificationToast(title, message) {
+            const toast = document.getElementById('notification-toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+        
+        function simulateNewNotification() {
+            const notifications = [
+                { title: 'New Food Available', message: '30 servings of bakery items at Green Valley School' },
+                { title: 'Urgent Pickup', message: 'Food expires in 2 hours at Sunrise Elementary' },
+                { title: 'Pickup Confirmed', message: 'Your pickup at Oak Street School has been confirmed' }
+            ];
+            
+            const randomNotification = notifications[Math.floor(Math.random() * notifications.length)];
+            showNotificationToast(randomNotification.title, randomNotification.message);
+            
+            // Update notification count
+            const notificationCount = document.getElementById('notification-count');
+            const currentCount = parseInt(notificationCount.textContent) || 0;
+            notificationCount.textContent = currentCount + 1;
+            notificationCount.style.display = 'flex';
+        }
+        
+        // Function to notify charities about new food donations
+        async function notifyCharitiesAboutNewFood(foodData) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/notify-charities', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        foodAlertId: foodData.id,
+                        schoolName: foodData.schoolName,
+                        foodType: foodData.foodType,
+                        quantity: foodData.quantity,
+                        description: foodData.description,
+                        location: foodData.location,
+                        pickupTime: foodData.pickupTime
+                    })
+                });
+                
+                if (response.ok) {
+                    console.log('Charities notified successfully');
+                    // Show confirmation to school
+                    showNotificationToast(
+                        'Charities Notified', 
+                        `${foodData.quantity} servings reported - nearby charities have been alerted`
+                    );
+                } else {
+                    console.error('Failed to notify charities');
+                }
+            } catch (error) {
+                console.error('Error notifying charities:', error);
+            }
+        }
+        
+        // Function to receive real-time notifications for charities
+        function startNotificationListener() {
+            const userType = localStorage.getItem('userType');
+            if (userType === 'charity') {
+                // Poll for new notifications every 10 seconds
+                setInterval(async () => {
+                    try {
+                        const token = localStorage.getItem('token');
+                        const response = await fetch('/api/notifications/new', {
+                            headers: {
+                                'Authorization': 'Bearer ' + token
+                            }
+                        });
+                        
+                        if (response.ok) {
+                            const newNotifications = await response.json();
+                            if (newNotifications.length > 0) {
+                                // Show toast for the latest notification
+                                const latest = newNotifications[0];
+                                showNotificationToast(
+                                    'New Food Available!',
+                                    `${latest.quantity} servings at ${latest.schoolName}`
+                                );
+                                
+                                // Update notification count
+                                updateNotificationCount();
+                                
+                                // Refresh notifications panel if open
+                                const panel = document.getElementById('notifications-panel');
+                                if (panel.style.display === 'block') {
+                                    loadNotifications();
+                                }
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Error checking for new notifications:', error);
+                    }
+                }, 10000);
+            }
+        }
+        
+        // Function to update notification count
+        async function updateNotificationCount() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/notifications/count', {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.textContent = data.unreadCount;
+                    notificationCount.style.display = data.unreadCount > 0 ? 'flex' : 'none';
+                }
+            } catch (error) {
+                console.error('Error updating notification count:', error);
+            }
+        }
+        
+        async function markAllAsRead() {
+            try {
+                const token = localStorage.getItem('token');
+                const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+                
+                // Mark all unread notifications as read
+                const promises = Array.from(unreadNotifications).map(item => {
+                    const notificationId = item.getAttribute('data-notification-id');
+                    if (notificationId) {
+                        return fetch(`/api/notifications/${notificationId}/read`, {
+                            method: 'PUT',
+                            headers: {
+                                'Authorization': 'Bearer ' + token
+                            }
+                        });
+                    }
+                });
+                
+                await Promise.all(promises.filter(p => p));
+                
+                // Update UI
+                document.querySelectorAll('.notification-item').forEach(item => {
+                    item.classList.remove('unread');
+                    const dot = item.querySelector('.notification-dot');
+                    if (dot) dot.remove();
+                });
+                
+                const notificationCount = document.getElementById('notification-count');
+                notificationCount.textContent = '0';
+                notificationCount.style.display = 'none';
+            } catch (error) {
+                console.error('Error marking all notifications as read:', error);
+                // Fallback to local UI update
+                document.querySelectorAll('.notification-item').forEach(item => {
+                    item.classList.remove('unread');
+                    const dot = item.querySelector('.notification-dot');
+                    if (dot) dot.remove();
+                });
+                
+                const notificationCount = document.getElementById('notification-count');
+                notificationCount.textContent = '0';
+                notificationCount.style.display = 'none';
+            }
+        }
+        
+        function viewAllNotifications() {
+            alert('View all notifications feature coming soon!');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        function loadActivity() {
+            document.getElementById('recent-activity').innerHTML = `
+                <div class="activity-item">
+                    <div class="activity-icon green"><i class="fas fa-utensils"></i></div>
+                    <div class="activity-content">
+                        <div class="activity-title">Food donation reported</div>
+                        <div class="activity-meta">25 servings • 2 hours ago</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon blue"><i class="fas fa-truck"></i></div>
+                    <div class="activity-content">
+                        <div class="activity-title">Pickup completed</div>
+                        <div class="activity-meta">Hope Charity • 4 hours ago</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadFoodListings() {
+            alert('Food listings refreshed!');
+        }
+        
+        function loadScheduledPickups() {
+            alert('Scheduled pickups refreshed!');
+        }
+        
+        function loadLeaderboard() {
+            document.getElementById('school-leaderboard').innerHTML = `
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank top">1</div>
+                    <div class="leaderboard-content">
+                        <div class="leaderboard-name">Green Valley School</div>
+                        <div class="leaderboard-value">156 meals donated</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">2</div>
+                    <div class="leaderboard-content">
+                        <div class="leaderboard-name">Sunrise Elementary</div>
+                        <div class="leaderboard-value">134 meals donated</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Food reporting functions
+        let selectedCategory = '';
+        let currentQuantity = 25;
+        let currentStep = 1;
+        
+        function selectCategory(element, category) {
+            // Remove active class from all categories
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add active class to selected category
+            element.classList.add('selected');
+            selectedCategory = category;
+            document.getElementById('food-category').value = category;
+        }
+        
+        function adjustQuantity(change) {
+            currentQuantity = Math.max(1, currentQuantity + change);
+            document.getElementById('quantity-display').textContent = currentQuantity;
+            document.getElementById('quantity').value = currentQuantity;
+        }
+        
+        function nextStep(step) {
+            if (step === 2 && !selectedCategory) {
+                alert('Please select a food category');
+                return;
+            }
+            
+            // Hide current step
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            document.querySelectorAll('.step-indicator')[currentStep - 1].classList.remove('active');
+            document.querySelectorAll('.step-label')[currentStep - 1].classList.remove('active');
+            
+            // Show next step
+            currentStep = step;
+            document.getElementById('step-' + currentStep).classList.add('active');
+            document.querySelectorAll('.step-indicator')[currentStep - 1].classList.add('active');
+            document.querySelectorAll('.step-label')[currentStep - 1].classList.add('active');
+            
+            if (step === 3) {
+                updateSummary();
+            }
+        }
+        
+        function prevStep(step) {
+            // Hide current step
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            document.querySelectorAll('.step-indicator')[currentStep - 1].classList.remove('active');
+            document.querySelectorAll('.step-label')[currentStep - 1].classList.remove('active');
+            
+            // Show previous step
+            currentStep = step;
+            document.getElementById('step-' + currentStep).classList.add('active');
+            document.querySelectorAll('.step-indicator')[currentStep - 1].classList.add('active');
+            document.querySelectorAll('.step-label')[currentStep - 1].classList.add('active');
+        }
+        
+        function updateSummary() {
+            document.getElementById('summary-category').textContent = selectedCategory.replace('-', ' ');
+            document.getElementById('summary-quantity').textContent = currentQuantity + ' servings';
+            document.getElementById('summary-description').textContent = document.getElementById('description').value;
+            document.getElementById('summary-storage').textContent = document.getElementById('storage-condition').value + ', ' + document.getElementById('packaging-type').value;
+            document.getElementById('summary-pickup-time').textContent = document.getElementById('pickup-time').value;
+            document.getElementById('summary-location').textContent = document.getElementById('location').value;
+        }
+        
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    document.getElementById('location').value = 'Current Location (GPS)';
+                    alert('Location set to current position');
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        }
+        
+        // Form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const foodReportForm = document.getElementById('food-report-form');
+            if (foodReportForm) {
+                foodReportForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = {
+                        foodType: selectedCategory,
+                        quantity: currentQuantity,
+                        description: document.getElementById('description').value,
+                        storageCondition: document.getElementById('storage-condition').value,
+                        packagingType: document.getElementById('packaging-type').value,
+                        pickupTime: document.getElementById('pickup-time').value,
+                        location: document.getElementById('location').value,
+                        specialInstructions: document.getElementById('special-instructions').value
+                    };
+                    
+                    // Get user ID from token
+                    const token = localStorage.getItem('token');
+                    if (!token) {
+                        alert('Please login first');
+                        window.location.href = 'index.html';
+                        return;
+                    }
+                    
+                    // Decode token to get user ID
+                    const tokenPayload = JSON.parse(atob(token.split('.')[1]));
+                    const userId = tokenPayload.userId;
+                    
+                    try {
+                        const response = await fetch('/api/food-alerts', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + token
+                            },
+                            body: JSON.stringify({
+                                createdBy: userId,
+                                foodType: 'veg', // Default to veg for now
+                                quantity: formData.quantity,
+                                bestBefore: new Date(formData.pickupTime).toISOString(),
+                                pickupLocation: formData.location,
+                                notes: formData.description + (formData.specialInstructions ? ' - ' + formData.specialInstructions : '')
+                            })
+                        });
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            alert('Food donation reported successfully!');
+                            
+                            // Notify all charities about the new food donation
+                            notifyCharitiesAboutNewFood({
+                                id: result.id,
+                                schoolName: localStorage.getItem('orgName'),
+                                foodType: formData.foodType,
+                                quantity: formData.quantity,
+                                description: formData.description,
+                                location: formData.location,
+                                pickupTime: formData.pickupTime
+                            });
+                            
+                            foodReportForm.reset();
+                            currentStep = 1;
+                            selectedCategory = '';
+                            currentQuantity = 25;
+                            switchTab('overview');
+                        } else {
+                            alert('Failed to report food donation');
+                        }
+                    } catch (error) {
+                        alert('Error reporting food donation');
+                    }
+                });
+            }
+        });
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loading...');
+            
+            // Set user name from localStorage
+            const userNameEl = document.getElementById('user-name');
+            if (userNameEl) {
+                const orgName = localStorage.getItem('orgName');
+                userNameEl.textContent = orgName || 'Demo User';
+            }
+            
+            // Hide loading spinner
+            setTimeout(() => {
+                const spinner = document.getElementById('loading-spinner');
+                if (spinner) {
+                    spinner.style.display = 'none';
+                }
+            }, 1000);
+            
+            // Load initial data
+            loadActivity();
+            loadLeaderboard();
+            loadNotifications();
+            
+            // Start real-time notification listener
+            startNotificationListener();
+            
+            // Update notification count on load
+            updateNotificationCount();
+            
+            // Simulate notifications every 30 seconds for charity dashboard (demo mode)
+            setInterval(() => {
+                if (document.getElementById('dashboard-title').textContent.includes('Charity')) {
+                    simulateNewNotification();
+                }
+            }, 30000);
+            
+            // Set up user dropdown
+            const userBtn = document.getElementById('user-btn');
+            const userDropdown = document.getElementById('user-dropdown');
+            
+            if (userBtn && userDropdown) {
+                userBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('show');
+                });
+                
+                document.addEventListener('click', function() {
+                    userDropdown.classList.remove('show');
+                });
+            }
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+            
+            console.log('Dashboard loaded successfully!');
+        });
+        
+        // Additional utility functions
+        function viewSchedule() {
+            switchTab('schedule');
+        }
+        
+        function viewImpact() {
+            switchTab('analytics');
+        }
+        
+        function downloadReport() {
+            alert('Report download feature coming soon!');
+        }
+        
+        function updateAnalytics() {
+            alert('Analytics updated!');
+        }
+    </script>
+</body>
+</html>

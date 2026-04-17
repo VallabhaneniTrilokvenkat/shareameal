@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share-a-Meal | Fight Food Waste, Feed Communities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Share-a-Meal</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showLoginModal()" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Log In
+                    </button>
+                    <button class="btn btn-primary" onclick="showSignupModal()" id="signup-btn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                    <div id="user-menu" style="display: none;">
+                        <a href="dashboard.html" class="btn btn-outline" id="user-btn">
+                            <i class="fas fa-user"></i> <span id="user-name">User</span>
+                        </a>
+                        <button class="btn btn-outline" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#how-it-works" onclick="closeMobileMenu()">How It Works</a></li>
+                <li><a href="#features" onclick="closeMobileMenu()">Features</a></li>
+                <li><a href="#impact" onclick="closeMobileMenu()">Impact</a></li>
+                <li><a href="#testimonials" onclick="closeMobileMenu()">Testimonials</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline btn-block" onclick="showLoginModal()">
+                <i class="fas fa-sign-in-alt"></i> Log In
+            </button>
+            <button class="btn btn-primary btn-block" onclick="showSignupModal()">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('D:\food-donation-app\images\foodimg.jpg');">
+            <div class="slide-content">
+                <h1>Fight Food Waste, Feed Communities</h1>
+                <p>Share-a-Meal connects schools with leftover meals to nearby charities, reducing food waste and fighting hunger in your community.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-orange" onclick="showSignupModal('school')">
+                        <i class="fas fa-school"></i> I'm a School
+                    </button>
+                    <button class="btn btn-blue" onclick="showSignupModal('charity')">
+                        <i class="fas fa-hands-helping"></i> I'm a Charity
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('D:\food-donation-app\food-donation-app\images\foodimg: .jpg;');">
+            <div class="slide-content">
+                <h1>Reduce Food Waste, Save Our Planet</h1>
+                <p>Every meal saved reduces CO2 emissions and conserves precious resources. Join the movement today!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-orange" onclick="showSignupModal('school')">
+                        <i class="fas fa-school"></i> I'm a School
+                    </button>
+                    <button class="btn btn-blue" onclick="showSignupModal('charity')">
+                        <i class="fas fa-hands-helping"></i> I'm a Charity
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+            <div class="slide-content">
+                <h1>Connect Communities, Create Impact</h1>
+                <p>Build stronger communities by connecting those with surplus food to those in need.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-orange" onclick="showSignupModal('school')">
+                        <i class="fas fa-school"></i> I'm a School
+                    </button>
+                    <button class="btn btn-blue" onclick="showSignupModal('charity')">
+                        <i class="fas fa-hands-helping"></i> I'm a Charity
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <div class="slider-dot active" onclick="currentSlide(0)"></div>
+            <div class="slider-dot" onclick="currentSlide(1)"></div>
+            <div class="slider-dot" onclick="currentSlide(2)"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-number" id="meals-saved">12,847</div>
+                    <div class="stat-text">Meals Saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="people-helped">6,423</div>
+                    <div class="stat-text">People Helped</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="stat-number" id="schools-joined">127</div>
+                    <div class="stat-text">Schools Joined</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="stat-number" id="charities-partnered">84</div>
+                    <div class="stat-text">Charity Partners</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Share-a-Meal Works</h2>
+                <p>Our simple three-step process makes it easy to redirect surplus food to those who need it most</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Schools Report Surplus</h3>
+                    <p>Schools easily log leftover meal quantities and set available pickup times through our simple dashboard.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Smart Matching</h3>
+                    <p>Our system automatically matches schools with nearby charities based on location and capacity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3>Efficient Pickups</h3>
+                    <p>Charities receive notifications and get optimized routes for pickup using Google Maps integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Share-a-Meal</h2>
+                <p>Our platform offers comprehensive solutions for food redistribution</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track Impact</h3>
+                    <p>Monitor your contribution to reducing food waste and helping your community with detailed analytics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Food Safety</h3>
+                    <p>All donations follow strict food safety guidelines to ensure quality and safety for recipients.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Real-time Notifications</h3>
+                    <p>Get instant alerts when food becomes available or when pickups are scheduled.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Environmental Impact</h3>
+                    <p>Track your CO2 reduction and environmental contribution with our impact calculator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Calculator -->
+    <section class="impact-calculator" id="impact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Calculate Your Impact</h2>
+                <p>See how much difference your food donations can make</p>
+            </div>
+            <div class="calculator-container">
+                <div class="form-group">
+                    <label for="meals-input">Number of Meals to Donate</label>
+                    <div class="calculator-input">
+                        <input type="number" id="meals-input" min="1" value="25" class="form-control">
+                        <button class="btn btn-primary" onclick="calculateImpact()">Calculate</button>
+                    </div>
+                </div>
+                <div class="calculator-results">
+                    <div class="result-card">
+                        <div class="result-value" id="co2-saved">0</div>
+                        <div class="result-label">LBS CO2 Reduced</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="water-saved">0</div>
+                        <div class="result-label">Gallons Water Saved</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="people-fed">0</div>
+                        <div class="result-label">People Fed</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="money-saved">$0</div>
+                        <div class="result-label">Economic Value</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Partners Say</h2>
+                <p>Hear from schools and charities making a difference in their communities</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        Share-a-Meal has transformed how we handle our school's surplus food. We used to throw away perfectly good meals, but now they're helping feed families in our community.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Maria Johnson</h4>
+                            <p>Cafeteria Manager, Lincoln Elementary</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        As a small food bank, we struggle to source enough food. Share-a-Meal has been a game-changer, providing us with regular, nutritious meals for the families we serve.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RW</div>
+                        <div class="author-info">
+                            <h4>Robert Williams</h4>
+                            <p>Director, Hope Community Center</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        The platform is so easy to use. With just a few clicks, I can schedule pickups for our leftover meals. It's rewarding to see the direct impact we're making.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SC</div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <p>Principal, Roosevelt High School</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Get answers to common questions about Share-a-Meal</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does Share-a-Meal ensure food safety?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We follow strict food safety guidelines including temperature control, proper packaging, and timely pickup. All partners receive food safety training and we provide clear handling instructions for each donation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is there any cost to join Share-a-Meal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, Share-a-Meal is completely free for both schools and charities. Our mission is to reduce food waste and fight hunger, not to generate profit.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What types of food can be donated?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept prepared meals, fresh produce, packaged foods, dairy products, bakery items, and beverages. All food must be unopened, properly stored, and within safe consumption dates.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How quickly are pickups scheduled?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most pickups are scheduled within 2-4 hours of food being reported. Our system prioritizes quick matching to ensure food reaches those in need while still fresh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Share-a-Meal</h3>
+                    <p>Connecting schools with surplus meals to charities in need, reducing food waste and fighting hunger in our communities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Food Safety Guidelines</a></li>
+                        <li><a href="#">Partnership Benefits</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <button class="contact-btn" onclick="window.location.href='mailto:shareameal@gmail.com'">
+                                <i class="fas fa-envelope"></i> shareameal@gmail.com
+                            </button>
+                        </li>
+                        <li>
+                            <button class="contact-btn" onclick="window.location.href='tel:+918555973258'">
+                                <i class="fas fa-phone"></i> +91 8555973258
+                            </button>
+                        </li>
+                        <li>
+                            <button class="contact-btn" onclick="window.open('https://maps.google.com/?q=Gudlavalleru,krishna district,Andhra pradesh,India', '_blank')">
+                                <i class="fas fa-map-marker-alt"></i> Gudlavalleru, krishna district, Andhra pradesh, India
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Share-a-Meal. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Log In</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" class="form-control" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-container">
+                        <input type="password" class="form-control" id="login-password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('login-password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    Log In
+                </button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" onclick="showSignupModal()">Sign up here</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup-modal')">&times;</span>
+            <h2>Create Account</h2>
+            <div class="user-type-selector">
+                <button type="button" class="btn btn-outline active" id="school-btn" onclick="selectUserType('school')">
+                    <i class="fas fa-school"></i> School
+                </button>
+                <button type="button" class="btn btn-outline" id="charity-btn" onclick="selectUserType('charity')">
+                    <i class="fas fa-hands-helping"></i> Charity
+                </button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name" id="signup-name-label">School Name</label>
+                    <input type="text" class="form-control" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" class="form-control" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone</label>
+                    <input type="tel" class="form-control" id="signup-phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="password-container">
+                        <input type="password" class="form-control" id="signup-password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('signup-password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="password-strength">
+                        <div class="strength-bar"></div>
+                        <div class="strength-text">Password strength</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-address">Address</label>
+                    <input type="text" class="form-control" id="signup-address" placeholder="Enter your full address" required>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    Create Account
+                </button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="#" onclick="showLoginModal()">Log in here</a></p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // All JavaScript functionality in one place
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded successfully');
+            initSlider();
+            calculateImpact();
+            initForms();
+        });
+
+        // Form handlers
+        function initForms() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
+            
+            if (signupForm) {
+                signupForm.addEventListener('submit', handleSignup);
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userType', data.userType);
+                    localStorage.setItem('orgName', data.orgName);
+                    
+                    alert('Login successful!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.message || 'Login failed');
+                }
+            } catch (error) {
+                alert('Login failed. Please try again.');
+            }
+        }
+
+        async function handleSignup(e) {
+            e.preventDefault();
+            
+            const userData = {
+                orgName: document.getElementById('signup-name').value,
+                email: document.getElementById('signup-email').value,
+                phone: document.getElementById('signup-phone').value,
+                password: document.getElementById('signup-password').value,
+                address: document.getElementById('signup-address').value,
+                userType: document.querySelector('.user-type-selector .btn.active').id.replace('-btn', '')
+            };
+
+            if (!userData.orgName || !userData.email || !userData.phone || !userData.password || !userData.address) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('Account created successfully!');
+                    closeModal('signup-modal');
+                    showLoginModal();
+                } else {
+                    alert(data.message || 'Registration failed');
+                }
+            } catch (error) {
+                alert('Registration failed. Please try again.');
+            }
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('signup-modal').style.display = 'none';
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function showSignupModal(userType) {
+            document.getElementById('login-modal').style.display = 'none';
+            document.getElementById('signup-modal').style.display = 'flex';
+            if (userType) selectUserType(userType);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function selectUserType(type) {
+            const schoolBtn = document.getElementById('school-btn');
+            const charityBtn = document.getElementById('charity-btn');
+            const nameLabel = document.getElementById('signup-name-label');
+            
+            schoolBtn.classList.toggle('active', type === 'school');
+            charityBtn.classList.toggle('active', type === 'charity');
+            nameLabel.textContent = type === 'school' ? 'School Name' : 'Charity Name';
+        }
+
+        // FAQ toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            element.classList.toggle('active');
+            answer.classList.toggle('active');
+            
+            if (answer.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            } else {
+                answer.style.maxHeight = '0';
+            }
+        }
+
+        // Password toggle
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Impact calculator
+        function calculateImpact() {
+            const mealsInput = document.getElementById('meals-input');
+            if (!mealsInput) return;
+            
+            const meals = parseInt(mealsInput.value) || 0;
+            
+            document.getElementById('co2-saved').textContent = (meals * 2.5).toFixed(1);
+            document.getElementById('water-saved').textContent = (meals * 15).toFixed(0);
+            document.getElementById('people-fed').textContent = Math.floor(meals / 3);
+            document.getElementById('money-saved').textContent = '$' + (meals * 3.50).toFixed(0);
+        }
+
+        // Slider functions
+        function initSlider() {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            
+            function nextSlide() {
+                slides.forEach(slide => slide.classList.remove('active'));
+                document.querySelectorAll('.slider-dot').forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+                document.querySelectorAll('.slider-dot')[currentSlide].classList.add('active');
+            }
+            
+            setInterval(nextSlide, 5000);
+        }
+
+        function currentSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
